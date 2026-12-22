@@ -4,7 +4,9 @@
   <base target="_top">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f6fb">
+  <meta name="theme-color" content="#f2762e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Digital Chitti · Secure Access</title>
@@ -89,7 +91,7 @@
     .btn-sm{padding:9px 15px;font-size:13px}
 
     /* ---------- App shell ---------- */
-    .shell{max-width:1120px;margin:0 auto;padding:28px 16px 48px}
+    .shell{max-width:1120px;margin:0 auto;padding:28px 16px 110px}
     .topbar{position:sticky;top:12px;z-index:60;display:flex;align-items:center;gap:12px;background:var(--card);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.65);border-radius:24px;box-shadow:var(--shadow);padding:12px 14px;margin-bottom:18px}
     .logo-mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#ff9a52,var(--orange-dark));color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900;box-shadow:0 10px 20px rgba(242,118,46,.35);flex-shrink:0}
     .topbar-logo{height:48px;width:auto;max-width:118px;object-fit:contain;border-radius:14px;padding:4px 8px;flex-shrink:0}
@@ -190,7 +192,7 @@
       .drawer{transform:none;box-shadow:none}
       .drawer-backdrop{display:none}
       .drawer .close-x{display:none}
-      #appShell .shell{margin-left:302px;margin-right:auto;max-width:1240px;padding:32px 34px 56px}
+      #appShell .shell{margin-left:302px;margin-right:auto;max-width:1240px;padding:32px 34px 110px}
       .topbar{display:none}
     }
     .stat-click{text-align:left;width:100%;font:inherit;color:inherit}
@@ -211,7 +213,14 @@
     .receipt-sign .sig{text-align:center;font-weight:800;color:var(--sub);font-size:12.5px}
     .receipt-sign .sig b{display:block;border-top:1.5px solid var(--ink);padding-top:6px;margin-top:34px;color:var(--ink)}
     .receipt-foot{text-align:center;margin-top:16px;color:var(--muted);font-size:12px;font-weight:800;line-height:1.7}
+    .receipt-photo{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin-top:10px;display:block;background:#fff}
     .mw-sl{width:36px;height:36px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-weight:900;flex-shrink:0}
+    .back-fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:58;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 20px 0 14px;border-radius:999px;background:linear-gradient(145deg,#ff8a3d,#f2762e);color:#fff;font-weight:900;font-size:15px;box-shadow:0 12px 28px rgba(242,118,46,.42);border:1px solid rgba(255,255,255,.55)}
+    .back-fab:active{transform:scale(.97)}
+    @media(min-width:1024px){.back-fab{left:322px}}
+    .mw-toggle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 14px;margin-top:2px;border-radius:18px;background:var(--orange-soft);color:var(--orange-dark);font-weight:900;font-size:14.5px;border:1.5px dashed rgba(242,118,46,.5)}
+    .mw-toggle .mw-arrow{width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,#ff8a3d,#f2762e);color:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 14px rgba(242,118,46,.35)}
+    .mw-arrow .ic{width:17px;height:17px}
     .celebrate-layer{position:fixed;inset:0;pointer-events:none;z-index:300;overflow:hidden}
     .coin{position:absolute;top:-44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#f5b921 60%,#c8860a);color:#8a5a00;display:grid;place-items:center;font-weight:900;box-shadow:0 4px 10px rgba(200,134,10,.45);animation-name:coinFall;animation-timing-function:linear;animation-fill-mode:forwards}
     @keyframes coinFall{to{transform:translateY(112vh) rotate(720deg)}}
@@ -233,6 +242,11 @@
     /* ---------- Install banner + sheet (screenshot) ---------- */
     .install-banner{position:fixed;left:14px;right:14px;bottom:16px;z-index:65;display:flex;align-items:center;gap:12px;background:var(--card);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);border-radius:24px;box-shadow:var(--shadow);padding:12px 14px}
     @media(min-width:821px){.install-banner{left:auto;right:20px;width:430px;bottom:20px}}
+    .install-simple{text-align:center;padding:8px 2px 4px}
+    .install-simple h3{font-size:22px;font-weight:900;color:var(--ink)}
+    .install-simple p{color:var(--muted);font-weight:700;font-size:13px;margin:5px 0 20px}
+    .install-big-logo{width:158px;max-width:62%;height:auto;display:block;margin:0 auto 14px}
+    .install-now-btn{padding:17px;font-size:17px;border-radius:999px}
     .install-logo-img{width:52px;height:auto;max-height:52px;object-fit:contain;flex-shrink:0}
     .app-icon{width:50px;height:50px;border-radius:15px;background:linear-gradient(145deg,#1b2c46,#3e73d8);display:grid;place-items:center;color:#fff;font-size:23px;font-weight:900;flex-shrink:0;box-shadow:0 8px 18px rgba(31,54,96,.3)}
     .install-banner .grow{flex:1;min-width:0;font-weight:900;font-size:15px}
@@ -294,9 +308,11 @@
         <img class="topbar-logo" data-owner-logo alt="GCS Code Solutions logo">
       </header>
       <main id="pageContent"></main>
-      <footer class="app-copyright">© <span data-copy-year>2026</span> SOMU · GCS Code Solutions · All Rights Reserved<br><a href="/cdn-cgi/l/email-protection#02716d6f772c7171353642656f636b6e2c616d6f"><span class="__cf_email__" data-cfemail="7d0e121008530e0e4a493d1a101c1411531e1210">[email&#160;protected]</span></a></footer>
+      <footer class="app-copyright">© <span data-copy-year>2026</span> SOMU · GCS Code Solutions · All Rights Reserved<br><a href="/cdn-cgi/l/email-protection#7e0d11130b500d0d494a3e19131f1712501d1113"><span class="__cf_email__" data-cfemail="6f1c00021a411c1c585b2f08020e0603410c0002">[email&#160;protected]</span></a></footer>
     </div>
   </div>
+
+  <button type="button" id="backFab" class="back-fab hidden" data-action="go-back" aria-label="Back"><span data-icon="back"></span> Back</button>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer" aria-label="Sidebar navigation">
@@ -305,7 +321,7 @@
     <div class="drawer-foot">
       <button type="button" class="btn btn-soft btn-block" data-action="install-open"><span data-icon="download"></span> Install app</button>
       <button type="button" class="btn btn-orange btn-block" data-action="logout"><span data-icon="logout"></span> Logout</button>
-      <div class="drawer-copyright"><div>© <span data-copy-year>2026</span> SOMU · All Rights Reserved<br><a href="/cdn-cgi/l/email-protection#15667a78603b66662221557278747c793b767a78"><span class="__cf_email__" data-cfemail="f1829e9c84df8282c6c5b1969c90989ddf929e9c">[email&#160;protected]</span></a></div></div>
+      <div class="drawer-copyright"><div>© <span data-copy-year>2026</span> SOMU · All Rights Reserved<br><a href="/cdn-cgi/l/email-protection#2b5844465e0558581c1f6b4c464a424705484446"><span class="__cf_email__" data-cfemail="8bf8e4e6fea5f8f8bcbfcbece6eae2e7a5e8e4e6">[email&#160;protected]</span></a></div></div>
     </div>
   </aside>
 
@@ -330,7 +346,7 @@
      (Apps Script lone HTML serve ayithe google.script.run use avuthundi;
       ee URL bayata hosting kosam.)
   ================================================================ */
-  let WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwNPg-kWFOgyaXY2GifenSfklIzUpiJpW2K8rAboC6K54bVIxEdzVFmQcI_6YqrvEGT/exec';
+  let WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbx6nQGTB-AR8dmrCrZb4Ud9TfGeexJXe5nK403PCVZDnKQw09oPBQh6ipE7cD64xSfx/exec';
   try {
     const savedWebUrl = localStorage.getItem('chittiWebAppUrlOverride') || sessionStorage.getItem('chittiWebAppUrlOverride');
     if (savedWebUrl && savedWebUrl.indexOf('http') === 0) WEB_APP_URL = savedWebUrl;
@@ -411,6 +427,9 @@
     eyeOff:'<path d="M4 4l16 16"/><path d="M10 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-3 3.9M6 7.3A16.4 16.4 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/>',
     arrow:'<path d="M4 12h15M13 6l6 6-6 6"/>',
     arrowUp:'<path d="M12 20V5M6 11l6-6 6 6"/>',
+    back:'<path d="M19 12H5M10.5 6 4.5 12l6 6"/>',
+    chevD:'<path d="m6 9.5 6 6 6-6"/>',
+    chevU:'<path d="m6 14.5 6-6 6 6"/>',
     search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/>',
     x:'<path d="M5 5l14 14M19 5 5 19"/>',
     check:'<path d="m4.5 12.5 5 5L20 6.5"/>',
@@ -439,7 +458,7 @@
     data:null, route:'dashboard', history:[], historyLoaded:false, historyLoading:false,
     mQ:'', mFilter:'all', histQ:'', histAction:'all', histMonth:'all',
     calCursor:new Date(), calSelected:TODAY,
-    photoDraft:'', busy:false, loginTab:'signin', pendingConfirm:null, requests:[], requestsLoaded:false, connectionUnlocked:false, openPersonId:null
+    photoDraft:'', busy:false, loginTab:'signin', pendingConfirm:null, requests:[], requestsLoaded:false, connectionUnlocked:false, openPersonId:null, navStack:[], monthWiseExpanded:false
   };
   let deferredPrompt = null;
 
@@ -615,18 +634,13 @@
   }
   function openInstallSheet() {
     openSheet(`
-      <div class="sheet-head"><h2>Install app</h2><span class="any-pill">ANY DEVICE</span>
+      <div class="sheet-head"><h2>Install app</h2>
         <button type="button" class="close-x" data-action="close-sheet" aria-label="Close">${icon('x')}</button></div>
-      <div class="app-row"><img class="install-logo-img" data-owner-logo alt="GCS Code Solutions logo"><div><b>Digital Chitti</b><small>Chitti money · history · calendar</small></div></div>
-      <button type="button" class="btn btn-orange btn-block" style="margin-top:16px;padding:16px;font-size:16px" data-action="install-now">${icon('download')} Install now</button>
-      <div class="warn-card">Browser install button inka rākapothe — kindha chupina steps follow avandi (Chrome / Edge / Safari).</div>
-      <div class="info-card"><b>${icon('phone')} Android · Chrome</b><p>⋮ menu → “Install app” lēka “Add to Home screen”</p></div>
-      <div class="info-card"><b>${icon('external')} iPhone / iPad · Safari</b><p>Share ↑ → “Add to Home Screen” → Add</p></div>
-      <div class="info-card"><b>${icon('settings')} Laptop · Chrome / Edge</b><p>Address bar lo install icon → Install · lēka menu lo link click chesi app window lo open cheyandi</p></div>
-      <div class="info-card"><b>${icon('copy')} Same link — every device</b><p>Copy chesi pampandi; anni devices lone own window lo open avuthundi</p></div>
-      <div style="display:flex;gap:10px;margin-top:18px">
-        <button type="button" class="btn btn-blue" style="flex:1;padding:15px" data-action="install-copy">Copy link</button>
-        <button type="button" class="btn btn-soft" style="flex:1;padding:15px" data-action="close-sheet">Close</button>
+      <div class="install-simple">
+        <img class="install-logo-img install-big-logo" data-owner-logo alt="GCS Code Solutions logo">
+        <h3>Digital Chitti</h3>
+        <p>Chitti money · history · calendar</p>
+        <button type="button" class="btn btn-orange btn-block install-now-btn" data-action="install-now">${icon('download')} Install now</button>
       </div>`);
   }
   async function copyAppLink() {
@@ -663,13 +677,19 @@
     return '<div class="page-head"><h1>'+esc(title)+'</h1><p>'+esc(sub||'')+'</p></div>'
       + (actionsHtml ? '<div class="toolbar" style="margin-bottom:14px">'+actionsHtml+'</div>' : '');
   }
-  async function navigate(route) {
+  async function navigate(route, isBack) {
     closeDrawer();
     if (!isAdmin() && NAV_VIS[route] && !visOn(NAV_VIS[route])) route = 'dashboard';
+    if (!isBack && app.route && route !== app.route) { app.navStack.push(app.route); if (app.navStack.length > 30) app.navStack.shift(); }
     app.route = route;
     renderChrome();
     window.scrollTo({top:0});
     renderPage();
+  }
+  function goBack() {
+    let target = 'dashboard';
+    while (app.navStack.length) { const t = app.navStack.pop(); if (t && t !== app.route) { target = t; break; } }
+    navigate(target, true);
   }
 
   /* ---------------- Data loading ---------------- */
@@ -776,9 +796,148 @@
     const num = digits.length === 10 ? '91' + digits : digits;
     return 'https://wa.me/' + (num || '') + '?text=' + encodeURIComponent(receiptText(r));
   }
+
+  /* ---------------- Receipt bill PHOTO (real bill image) + share ---------------- */
+  function receiptRoundRect(ctx, px, py, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(px + r, py);
+    ctx.arcTo(px + w, py, px + w, py + h, r);
+    ctx.arcTo(px + w, py + h, px, py + h, r);
+    ctx.arcTo(px, py + h, px, py, r);
+    ctx.arcTo(px, py, px + w, py, r);
+    ctx.closePath();
+  }
+  function drawReceiptCanvas(r) {
+    return new Promise(resolve => {
+      const W = 1000, H = 1560;
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const x = c.getContext('2d');
+      if (!x) { resolve(null); return; }
+      let done = false;
+      const finish = logoImg => {
+        if (done) return; done = true;
+        try {
+          const INK = '#13263f', SUB = '#5b6b82', ORG = '#d9540d', LINE = '#dfe6f2';
+          x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H);
+          x.fillStyle = '#f2762e'; x.fillRect(0, 0, W, 14);
+          let y = 52;
+          if (logoImg && logoImg.width) {
+            const lw = 330, lh = Math.round(lw * logoImg.height / logoImg.width);
+            x.drawImage(logoImg, (W - lw) / 2, y, lw, lh);
+            y += lh + 16;
+          }
+          x.textAlign = 'center';
+          x.fillStyle = INK; x.font = '900 47px Manrope, Arial, sans-serif';
+          x.fillText('DIGITAL CHITTI', W / 2, y + 36);
+          y += 62;
+          x.fillStyle = SUB; x.font = '700 24px Manrope, Arial, sans-serif';
+          try { x.letterSpacing = '5px'; } catch(_){}
+          x.fillText('PAYMENT RECEIPT · GCS CODE SOLUTIONS', W / 2, y + 24);
+          try { x.letterSpacing = '0px'; } catch(_){}
+          y += 56;
+          const dash = () => { x.strokeStyle = LINE; x.lineWidth = 3; x.setLineDash([10, 8]); x.beginPath(); x.moveTo(70, y); x.lineTo(W - 70, y); x.stroke(); x.setLineDash([]); };
+          dash(); y += 18;
+          const rowT = (k, v) => {
+            x.textAlign = 'left'; x.fillStyle = SUB; x.font = '700 29px Manrope, Arial, sans-serif';
+            x.fillText(k, 70, y + 30);
+            x.textAlign = 'right'; x.fillStyle = INK; x.font = '800 30px Manrope, Arial, sans-serif';
+            x.fillText(String(v), W - 70, y + 30);
+            y += 60;
+          };
+          rowT('Receipt No', r.no);
+          rowT('Date', r.date);
+          rowT('Member', r.name + (r.token ? ' (#' + r.token + ')' : ''));
+          if (r.phone) rowT('Mobile', r.phone);
+          if (r.month) rowT('Month', r.month);
+          rowT('Mode', r.mode);
+          if (r.interest > 0) rowT('Kasuru / Interest', inr(r.interest));
+          y += 10;
+          x.fillStyle = '#fff1e6'; receiptRoundRect(x, 70, y, W - 140, 126, 22); x.fill();
+          x.textAlign = 'left'; x.fillStyle = SUB; x.font = '700 26px Manrope, Arial, sans-serif';
+          x.fillText('Amount Received', 102, y + 44);
+          x.textAlign = 'right'; x.fillStyle = ORG; x.font = '900 52px Manrope, Arial, sans-serif';
+          x.fillText(inr(r.amount), W - 102, y + 102);
+          y += 150;
+          x.textAlign = 'left'; x.fillStyle = SUB; x.font = 'italic 700 27px Manrope, Arial, sans-serif';
+          const words = ('Amount in words: ' + amountInWords(r.amount)).split(' ');
+          let line = '', ly = y + 8;
+          words.forEach(wd => {
+            const test = line ? line + ' ' + wd : wd;
+            if (x.measureText(test).width > W - 150 && line) { x.fillText(line, 70, ly); ly += 38; line = wd; }
+            else line = test;
+          });
+          if (line) { x.fillText(line, 70, ly); ly += 38; }
+          y = ly + 14;
+          rowT('Balance Due', inr(r.due));
+          x.textAlign = 'left'; x.fillStyle = SUB; x.font = '700 29px Manrope, Arial, sans-serif';
+          x.fillText('Status', 70, y + 32);
+          const stTxt = r.status === 'paid' ? 'PAID' : 'PENDING';
+          x.font = '900 27px Manrope, Arial, sans-serif';
+          const tw = x.measureText(stTxt).width;
+          x.fillStyle = r.status === 'paid' ? '#1d9e75' : '#f2762e';
+          receiptRoundRect(x, W - 70 - tw - 40, y + 2, tw + 40, 46, 23); x.fill();
+          x.fillStyle = '#ffffff'; x.textAlign = 'center';
+          x.fillText(stTxt, W - 70 - (tw + 40) / 2, y + 34);
+          y += 84;
+          dash(); y += 26;
+          x.textAlign = 'left'; x.fillStyle = SUB; x.font = 'italic 700 27px Manrope, Arial, sans-serif';
+          x.fillText('Thank you for your payment.', 70, y + 30);
+          x.textAlign = 'right'; x.fillStyle = SUB; x.font = '700 25px Manrope, Arial, sans-serif';
+          x.fillText('For GCS Code Solutions', W - 70, y + 30);
+          x.strokeStyle = INK; x.lineWidth = 2.5;
+          x.beginPath(); x.moveTo(W - 370, y + 84); x.lineTo(W - 70, y + 84); x.stroke();
+          x.fillStyle = INK; x.font = '900 31px Manrope, Arial, sans-serif';
+          x.fillText(r.receivedBy, W - 70, y + 126);
+          x.fillStyle = SUB; x.font = '700 23px Manrope, Arial, sans-serif';
+          x.fillText('Received by (Admin)', W - 70, y + 158);
+          x.textAlign = 'center'; x.fillStyle = SUB; x.font = '700 24px Manrope, Arial, sans-serif';
+          x.fillText(copyrightText(), W / 2, H - 92);
+          x.fillStyle = ORG; x.font = '900 26px Manrope, Arial, sans-serif';
+          x.fillText(OWNER.email, W / 2, H - 52);
+        } catch(_){}
+        resolve(c);
+      };
+      const timer = setTimeout(() => finish(null), 1500);
+      try {
+        const img = new Image();
+        img.onload = () => { clearTimeout(timer); finish(img); };
+        img.onerror = () => { clearTimeout(timer); finish(null); };
+        img.src = OWNER_LOGO;
+      } catch(_) { clearTimeout(timer); finish(null); }
+    });
+  }
+  async function shareReceiptPhoto(r) {
+    if (!isAdmin()) { toast('Receipt feature admin ki matrame', true); return; }
+    if (!r) { toast('Receipt data ledu', true); return; }
+    try {
+      const canvas = await drawReceiptCanvas(r);
+      if (!canvas || !canvas.toBlob) throw new Error('canvas unavailable');
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+      if (!blob) throw new Error('no blob');
+      const fileName = 'Digital-Chitti-Receipt-' + String(r.no || 'bill').replace(/[^A-Za-z0-9-]/g, '') + '.png';
+      const file = new File([blob], fileName, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Digital Chitti Receipt', text: receiptText(r) });
+        toast('Receipt photo share ayyindi');
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = fileName;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => { try { URL.revokeObjectURL(url); } catch(_){} }, 4000);
+        toast('Receipt photo download ayyindi — WhatsApp lo attach chesi pampandi');
+      }
+    } catch(e) {
+      if (e && e.name === 'AbortError') return;
+      toast('Photo share cheyalekapoyam — text WhatsApp button use cheyyandi', true);
+    }
+  }
+
   function openReceipt(r) {
     if (!isAdmin()) { toast('Receipt feature admin ki matrame', true); return; }
     app.lastReceiptText = receiptText(r);
+    app.lastReceiptData = r;
     const row = (k, v) => '<div class="receipt-row"><span>' + k + '</span><b>' + v + '</b></div>';
     openSheet(
       '<div class="sheet-head"><h2>' + icon('receipt') + ' Payment receipt</h2><button type="button" class="close-x" data-action="close-sheet">' + icon('x') + '</button></div>'
@@ -799,10 +958,16 @@
       + '<div class="receipt-foot">' + copyrightText() + '<br><a href="mailto:' + OWNER.email + '" style="color:var(--orange-dark);text-decoration:none">' + OWNER.email + '</a></div>'
       + '</div>'
       + '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">'
+      + '<button type="button" class="btn btn-orange btn-sm" data-action="share-receipt-photo">' + icon('receipt') + ' Bill photo share</button>'
       + '<a class="btn btn-wa btn-sm" href="' + waReceiptLink(r) + '" target="_blank" rel="noopener">' + icon('whatsapp') + ' Send on WhatsApp</a>'
       + '<button type="button" class="btn btn-soft btn-sm" data-action="copy-receipt">' + icon('copy') + ' Copy receipt</button>'
       + '<button type="button" class="btn btn-soft btn-sm" data-action="close-sheet">Close</button></div>'
-      + (r.phone ? '' : '<p class="hint-line" style="margin-top:10px">Member phone number ledu — WhatsApp button click cheste contact select chesi receipt pampachhu.</p>'));
+      + (r.phone ? '' : '<p class="hint-line" style="margin-top:10px">Member phone number ledu — WhatsApp button click cheste contact select chesi receipt pampachhu.</p>')
+      + '<h3 style="font-weight:900;margin:20px 0 6px">Bill photo</h3>'
+      + '<img id="receiptPhotoPreview" class="receipt-photo" alt="Receipt bill photo">');
+    drawReceiptCanvas(r).then(canvas => {
+      try { const img = $('receiptPhotoPreview'); if (img && canvas) img.src = canvas.toDataURL('image/png'); } catch(_){}
+    }).catch(() => {});
   }
 
 
@@ -955,12 +1120,13 @@
     if (visOn('dashMonthWise')) {
       const mw = (app.data && app.data.monthWise) || [];
       if (mw.length) {
+        const mwVisible = app.monthWiseExpanded ? mw : mw.slice(0, 2);
         out += '<div class="section-title"><div><h2>Month wise list</h2><p>Google Sheet - Month wise list tab nunchi live ga. Row click cheste full details.</p></div></div>'
-          + '<div>' + mw.map(r =>
+          + '<div>' + mwVisible.map(r =>
               '<button type="button" class="row-item" data-action="month-wise-open" data-sl="'+esc(r.sl)+'"><span class="mw-sl">'+esc(r.sl)+'</span>'
               + '<span class="grow"><b>'+esc(fmtMonthLabel(r.month))+'</b><small>'+(r.liftedName ? esc(r.liftedName)+' ki chitti vellindi' : 'Winner inka select kaledu')+(r.witness ? ' \u00b7 Witness '+esc(r.witness) : '')+'</small></span>'
               + '<span class="amt">'+(r.netPayout ? '<b class="num">'+inr(r.netPayout)+'</b><br><small class="muted">Net payout</small>' : '<b class="num">'+inr(r.total)+'</b><br><small class="muted">Total</small>')+'</span></button>'
-            ).join('') + '</div>';
+            ).join('') + '</div>' + (mw.length > 2 ? '<button type="button" class="mw-toggle" data-action="month-wise-toggle" aria-expanded="' + (app.monthWiseExpanded ? 'true' : 'false') + '"><span>' + (app.monthWiseExpanded ? 'Show less' : 'View all ' + mw.length + ' months') + '</span><span class="mw-arrow">' + icon(app.monthWiseExpanded ? 'chevU' : 'chevD') + '</span></button>' : '');
       }
     }
     if (visOn('dashRecent')) {
@@ -1463,6 +1629,7 @@
     renderChrome();
     const routes = {dashboard:renderDashboard, members:renderMembers, payments:renderPayments, calendar:renderCalendar, history:renderHistory, auction:renderAuction, settings:renderSettings, profile:renderProfile};
     $('pageContent').innerHTML = (routes[app.route] || renderDashboard)();
+    const bf = $('backFab'); if (bf) bf.classList.toggle('hidden', app.route === 'dashboard');
     applyOwnerLogo($('pageContent'));
     if (app.route === 'dashboard') animateCounters($('pageContent'));
     if (['dashboard','calendar','history','profile'].includes(app.route) && !app.historyLoaded) loadHistory();
@@ -1477,7 +1644,8 @@
     maybeShowInstallBanner();
   }
   function showLogin(msg) {
-    app.data = null; token = '';
+    app.data = null; token = ''; app.navStack = []; app.monthWiseExpanded = false;
+    const bf0 = $('backFab'); if (bf0) bf0.classList.add('hidden');
     if (typeof closeDrawer === 'function') closeDrawer();
     renderLogin(msg || '');
   }
@@ -1545,7 +1713,7 @@
           deferredPrompt = null;
           if (choice && choice.outcome === 'accepted') { storage.set(INSTALL_KEY,'1'); $('installBanner').classList.add('hidden'); closeSheet(); toast('App installed'); }
         } else {
-          toast('Browser install button ikkada ledu — kindha steps follow cheyandi.');
+          toast('Install button ready avuthundi — app link malli open chesi Install click cheyyandi');
         }
       }
       else if (action === 'unlock-connection') {
@@ -1565,6 +1733,8 @@
       else if (action === 'copy-link') await copyAppLink();
       else if (action === 'pending-list') openPendingList();
       else if (action === 'month-wise-open') openMonthWise(el.dataset.sl);
+      else if (action === 'month-wise-toggle') { app.monthWiseExpanded = !app.monthWiseExpanded; renderPage(); }
+      else if (action === 'go-back') goBack();
       else if (action === 'close-drawer') closeDrawer();
       else if (action === 'open-person') { openPerson(Number(el.dataset.id)); }
       else if (action === 'add-member') openMemberEditor();
@@ -1573,6 +1743,7 @@
       else if (action === 'view-receipt') { const h = (app.history || [])[Number(el.dataset.hidx)]; if (h) openReceipt(receiptDataFromHistory(h)); else toast('Receipt kosam history reload cheyandi', true); }
       else if (action === 'member-receipt') { const list = (app.history || []).filter(h => Number(h.id) === Number(el.dataset.id) && Number(h.Paid_amo) > 0); const h = list[list.length - 1]; if (h) openReceipt(receiptDataFromHistory(h)); else { toast('Payment history inka load avuthundi — konchem wait chesi malli try cheyandi'); loadHistory(true); } }
       else if (action === 'copy-receipt') { const t = app.lastReceiptText || ''; try { await navigator.clipboard.writeText(t); toast('Receipt copied — WhatsApp lo paste cheyachhu'); } catch(_) { toast('Copy cheyalekapoyam', true); } }
+      else if (action === 'share-receipt-photo') await shareReceiptPhoto(app.lastReceiptData);
       else if (action === 'delete-member') {
         if (!isAdmin()) { toast('Delete admin ki matrame', true); return; }
         const m = members().find(x=>x.id===Number(el.dataset.id));
@@ -1784,9 +1955,17 @@
     }
   });
 
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.indexOf('script.google') === -1) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault();
     deferredPrompt = e;
+  });
+  window.addEventListener('appinstalled', () => {
+    try { storage.set(INSTALL_KEY, '1'); } catch(_){}
+    const b = $('installBanner'); if (b) b.classList.add('hidden');
+    toast('App installed - home screen lo kanipisthundi');
   });
   $('dotsBtn').addEventListener('click', e => { e.stopPropagation(); toggleDrawer(); });
   $('drawerBackdrop').addEventListener('click', closeDrawer);
@@ -1812,5 +1991,5 @@
   }
   init();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6de70395ac0d8de',t:'MTc5NzkzNTI5Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6de70395ac0d8de',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dea06bcee91967',t:'MTc5NzkzNzI2Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dea06bcee91967',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
