@@ -308,7 +308,7 @@
         <img class="topbar-logo" data-owner-logo alt="GCS Code Solutions logo">
       </header>
       <main id="pageContent"></main>
-      <footer class="app-copyright">© <span data-copy-year>2026</span> SOMU · GCS Code Solutions · All Rights Reserved<br><a href="/cdn-cgi/l/email-protection#7e0d11130b500d0d494a3e19131f1712501d1113"><span class="__cf_email__" data-cfemail="6f1c00021a411c1c585b2f08020e0603410c0002">[email&#160;protected]</span></a></footer>
+      <footer class="app-copyright">© <span data-copy-year>2026</span> SOMU · GCS Code Solutions · All Rights Reserved<br><a href="/cdn-cgi/l/email-protection#0a7965677f2479793d3e4a6d676b636624696567"><span class="__cf_email__" data-cfemail="04776b69712a77773330446369656d682a676b69">[email&#160;protected]</span></a></footer>
     </div>
   </div>
 
@@ -321,7 +321,7 @@
     <div class="drawer-foot">
       <button type="button" class="btn btn-soft btn-block" data-action="install-open"><span data-icon="download"></span> Install app</button>
       <button type="button" class="btn btn-orange btn-block" data-action="logout"><span data-icon="logout"></span> Logout</button>
-      <div class="drawer-copyright"><div>© <span data-copy-year>2026</span> SOMU · All Rights Reserved<br><a href="/cdn-cgi/l/email-protection#2b5844465e0558581c1f6b4c464a424705484446"><span class="__cf_email__" data-cfemail="8bf8e4e6fea5f8f8bcbfcbece6eae2e7a5e8e4e6">[email&#160;protected]</span></a></div></div>
+      <div class="drawer-copyright"><div>© <span data-copy-year>2026</span> SOMU · All Rights Reserved<br><a href="/cdn-cgi/l/email-protection#f784989a82d98484c0c3b7909a969e9bd994989a"><span class="__cf_email__" data-cfemail="f685999b83d88585c1c2b6919b979f9ad895999b">[email&#160;protected]</span></a></div></div>
     </div>
   </aside>
 
@@ -757,6 +757,8 @@
       phone: (h && h.Phone) || '',
       amount: Number(h && h.Paid_amo) || 0,
       interest: Number(h && h.Dividend) || 0,
+      chittiAmount: Number(settings().monthlyCollecting) || Number(h && h.Paid_amo) || 0,
+      monthYear: (() => { const m = String((h && h.month) || ''); return (m && /[A-Za-z]{3}-\d{2}/.test(m)) ? m : fmtMonthLabel(m); })(),
       due: Number(h && h.Due_Amo) || 0,
       mode: (h && h.Mode) || '—',
       date: fmtDate((h && (h.Date || h.recorded_at)) || ''),
@@ -779,8 +781,9 @@
       '*Amount Received : ' + inr(r.amount) + '*',
       'In words : ' + amountInWords(r.amount),
       'Mode : ' + r.mode);
-    if (r.month) L.push('Month : ' + r.month);
-    if (r.interest > 0) L.push('Kasuru / Interest : ' + inr(r.interest));
+    if (r.monthYear || r.month) L.push('Month/Year : ' + (r.monthYear || r.month));
+    L.push('Chitti amount : ' + inr(r.chittiAmount || r.amount));
+    L.push('Kasuru amount : ' + inr(r.interest));
     L.push('Balance Due : ' + inr(r.due),
       'Status : ' + (r.status === 'paid' ? 'PAID' : 'PENDING'),
       '------------------------------',
@@ -809,7 +812,7 @@
   }
   function drawReceiptCanvas(r) {
     return new Promise(resolve => {
-      const W = 1000, H = 1560;
+      const W = 1000, H = 1660;
       const c = document.createElement('canvas');
       c.width = W; c.height = H;
       const x = c.getContext('2d');
@@ -849,9 +852,10 @@
           rowT('Date', r.date);
           rowT('Member', r.name + (r.token ? ' (#' + r.token + ')' : ''));
           if (r.phone) rowT('Mobile', r.phone);
-          if (r.month) rowT('Month', r.month);
+          if (r.monthYear || r.month) rowT('Month/Year', r.monthYear || r.month);
           rowT('Mode', r.mode);
-          if (r.interest > 0) rowT('Kasuru / Interest', inr(r.interest));
+          rowT('Chitti amount', inr(r.chittiAmount || r.amount));
+          rowT('Kasuru amount', inr(r.interest));
           y += 10;
           x.fillStyle = '#fff1e6'; receiptRoundRect(x, 70, y, W - 140, 126, 22); x.fill();
           x.textAlign = 'left'; x.fillStyle = SUB; x.font = '700 26px Manrope, Arial, sans-serif';
@@ -918,7 +922,7 @@
       const fileName = 'Digital-Chitti-Receipt-' + String(r.no || 'bill').replace(/[^A-Za-z0-9-]/g, '') + '.png';
       const file = new File([blob], fileName, { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'Digital Chitti Receipt', text: receiptText(r) });
+        await navigator.share({ files: [file], title: 'Digital Chitti Receipt' });
         toast('Receipt photo share ayyindi');
       } else {
         const url = URL.createObjectURL(blob);
@@ -948,8 +952,9 @@
       + row('Member', esc(r.name) + (r.token ? ' · #' + esc(r.token) : ''))
       + row('Mobile', r.phone ? '<a href="tel:' + esc(r.phone) + '">' + esc(r.phone) + '</a>' : '—')
       + row('Mode', esc(r.mode))
-      + (r.month ? row('Month', esc(r.month)) : '')
-      + (r.interest > 0 ? row('Kasuru / Interest', '<span class="num">' + inr(r.interest) + '</span>') : '')
+      + ((r.monthYear || r.month) ? row('Month/Year', esc(r.monthYear || r.month)) : '')
+      + row('Chitti amount', '<span class="num">' + inr(r.chittiAmount || r.amount) + '</span>')
+      + row('Kasuru amount', '<span class="num">' + inr(r.interest) + '</span>')
       + '<div class="receipt-row"><span>Amount received</span><b class="receipt-amt num">' + inr(r.amount) + '</b></div>'
       + '<p style="font-size:12.5px;font-weight:800;color:var(--sub);margin-top:8px">In words: ' + esc(amountInWords(r.amount)) + '</p>'
       + row('Balance due', '<span class="num">' + inr(r.due) + '</span>')
@@ -1991,5 +1996,5 @@
   }
   init();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dea06bcee91967',t:'MTc5NzkzNzI2Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dea06bcee91967',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6deb100acf058b2',t:'MTc5NzkzNzk0NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6deb100acf058b2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
